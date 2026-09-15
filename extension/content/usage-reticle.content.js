@@ -1452,7 +1452,24 @@
         if (getComputedStyle(bar).position === 'static') {
             bar.style.position = 'relative';
         }
-        bar.style.overflow = 'visible';
+        if (bar.getAttribute('role') === 'meter') {
+            // Claude's meter redesign draws its fill via a translateX shift on a
+            // full-width inner div, relying on the meter's own overflow:hidden to
+            // clip the shifted-off portion (see the fill div's inline transform).
+            // Forcing overflow:visible on both axes (needed so our reticle labels,
+            // ~22px above/below the ~4px track, aren't vertically clipped) also
+            // un-clips that shifted fill horizontally, so it rendered at its full
+            // un-shifted width, hanging off the left edge of the page. overflow-x
+            // stays hidden (preserves the native fill mask); overflow-y visible
+            // still lets our labels escape vertically -- the two clipping needs
+            // are on different axes, so they don't conflict. The legacy
+            // progressbar shape (below) doesn't use this fill technique, so it
+            // keeps full overflow:visible.
+            bar.style.overflowX = 'hidden';
+            bar.style.overflowY = 'visible';
+        } else {
+            bar.style.overflow = 'visible';
+        }
 
         if (useActiveWindow) {
             renderActiveWindowMarkers(bar, windowHours, resetInfo);
