@@ -326,7 +326,15 @@
                 var card = document.querySelector('.subscription_usage-limit-card__M8soo');
                 if (!card) return [];
                 var rows = [];
-                Array.from(card.querySelectorAll('div[style*="width"][class*="bg-gradient"]')).forEach(function(fill) {
+                // Z.ai switches a row's fill from the blue bg-gradient-* class to a
+                // plain inline background-color once that row's own usage crosses
+                // their warning threshold (observed 2026-09: Weekly Quota at 80%
+                // used rendered with style="background-color: rgb(255,142,66)" and
+                // class="h-full rounded-sm" -- no bg-gradient at all). Requiring
+                // bg-gradient meant a row silently stopped getting a reticle at
+                // the exact moment its usage got high enough to need one most.
+                // Match the "h-full rounded-sm" prefix both variants share instead.
+                Array.from(card.querySelectorAll('div[style*="width"][class*="h-full rounded-sm"]')).forEach(function(fill) {
                     var bar = fill.parentElement;            // the gray track
                     if (!bar) return;
                     var row = bar.parentElement;             // per-row container (title + % + bar + reset)
@@ -337,7 +345,9 @@
                     var resetMatch = rowText.match(/Reset\s*Time:\s*\d{4}-\d{1,2}-\d{1,2}\s+\d{1,2}:\d{1,2}/i);
                     var windowHours = 168, isSession = false, label = 'weekly quota';
                     if (/5\s*Hours\s*Quota/i.test(rowText)) { windowHours = 5; isSession = true; label = '5 hours quota'; }
-                    else if (/Monthly/i.test(rowText)) { windowHours = 720; label = 'monthly quota'; }
+                    // "Monthly" was renamed "MCP Quota" (2026-09); same slot, same
+                    // ~30-day reset cadence, so it keeps the same 720h bucket.
+                    else if (/Monthly|MCP\s*Quota/i.test(rowText)) { windowHours = 720; label = 'monthly quota'; }
                     rows.push({
                         barElement: bar,
                         label: label,
