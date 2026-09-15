@@ -1440,39 +1440,43 @@
             state.settings.activeEnd
         ].join('|');
 
+        // Claude's meter redesign draws its fill via a translateX shift on a
+        // full-width inner div, relying on the meter's own overflow:hidden to
+        // clip the shifted-off portion (see the fill div's inline transform).
+        // We used to force overflow:visible directly on the meter so our
+        // taller reticle labels (~22px above/below the ~4px track) weren't
+        // clipped -- that also un-clipped the shifted fill, so it rendered at
+        // its full un-shifted width, hanging off the left edge of the page.
+        // A same-element overflow-x:hidden/overflow-y:visible split doesn't
+        // work either: per the CSS overflow spec, pairing 'hidden' on one
+        // axis with 'visible' on the other silently downgrades the visible
+        // axis to 'auto', which still clips (just with an optional
+        // scrollbar) -- our labels came back cut off. The actual fix: host
+        // our injected children on the meter's PARENT (`[data-cds="Meter"]`,
+        // identical width via w-full nesting, no overflow of its own)
+        // instead of inside the meter, so the meter's native fill-clipping
+        // is never touched at all. The legacy progressbar shape (no known
+        // fill-masking trick) keeps hosting directly on `bar` as before.
+        var host = (bar.getAttribute('role') === 'meter' && bar.parentElement) ? bar.parentElement : bar;
+
         // React's reconciler can wipe the reticle children we appended while leaving
         // the SIGNATURE_ATTR on the bar element intact (attributes survive
         // reconciliation in a way that injected children do not). Treat the cache
         // as hit only when BOTH the signature matches AND at least one reticle
         // child is still present; otherwise fall through to a full re-render.
-        if (bar.getAttribute(SIGNATURE_ATTR) === signature && bar.querySelector('[' + ITEM_ATTR + ']')) return true;
+        if (bar.getAttribute(SIGNATURE_ATTR) === signature && host.querySelector('[' + ITEM_ATTR + ']')) return true;
         clearBar(bar);
         bar.setAttribute(SIGNATURE_ATTR, signature);
 
-        if (getComputedStyle(bar).position === 'static') {
-            bar.style.position = 'relative';
+        if (getComputedStyle(host).position === 'static') {
+            host.style.position = 'relative';
         }
-        if (bar.getAttribute('role') === 'meter') {
-            // Claude's meter redesign draws its fill via a translateX shift on a
-            // full-width inner div, relying on the meter's own overflow:hidden to
-            // clip the shifted-off portion (see the fill div's inline transform).
-            // Forcing overflow:visible on both axes (needed so our reticle labels,
-            // ~22px above/below the ~4px track, aren't vertically clipped) also
-            // un-clips that shifted fill horizontally, so it rendered at its full
-            // un-shifted width, hanging off the left edge of the page. overflow-x
-            // stays hidden (preserves the native fill mask); overflow-y visible
-            // still lets our labels escape vertically -- the two clipping needs
-            // are on different axes, so they don't conflict. The legacy
-            // progressbar shape (below) doesn't use this fill technique, so it
-            // keeps full overflow:visible.
-            bar.style.overflowX = 'hidden';
-            bar.style.overflowY = 'visible';
-        } else {
+        if (host === bar) {
             bar.style.overflow = 'visible';
         }
 
         if (useActiveWindow) {
-            renderActiveWindowMarkers(bar, windowHours, resetInfo);
+            renderActiveWindowMarkers(host, windowHours, resetInfo);
         }
 
         if (diffPct > 0) {
@@ -1480,19 +1484,19 @@
             glow.style.left = nowPos + '%';
             glow.style.width = Math.abs(diffPct) + '%';
             glow.style.boxShadow = '0 0 ' + (8 + intensity * 15) + 'px ' + (2 + intensity * 5) + 'px hsla(0,' + (50 + intensity * 30) + '%,' + (50 - intensity * 10) + '%,' + (0.4 + intensity * 0.4) + ')';
-            bar.appendChild(glow);
+            host.appendChild(glow);
 
             var over = createItem('reticle-overlay');
             over.style.left = nowPos + '%';
             over.style.width = Math.abs(diffPct) + '%';
             over.style.background = 'hsla(0,' + (60 + intensity * 20) + '%,' + (40 - intensity * 10) + '%,' + (0.55 + intensity * 0.25) + ')';
-            bar.appendChild(over);
+            host.appendChild(over);
         } else if (diffPct < 0) {
             var under = createItem('reticle-overlay');
             under.style.left = usagePos + '%';
             under.style.width = Math.abs(diffPct) + '%';
             under.style.background = 'hsla(142,' + (40 + intensity * 30) + '%,' + (50 - intensity * 10) + '%,' + (0.4 + intensity * 0.35) + ')';
-            bar.appendChild(under);
+            host.appendChild(under);
         }
 
         var delta = createItem('delta-reticle');
@@ -1504,7 +1508,7 @@
         deltaLabel.style.background = color;
         deltaLabel.textContent = fmtDelta(diffHrs, diffPct);
         delta.appendChild(deltaLabel);
-        bar.appendChild(delta);
+        host.appendChild(delta);
 
         var usage = createItem('usage-reticle');
         usage.style.left = usagePos + '%';
@@ -1512,7 +1516,7 @@
         usageLabel.className = 'usage-reticle-label';
         usageLabel.textContent = fmtTime(usageTime, shortTime);
         usage.appendChild(usageLabel);
-        bar.appendChild(usage);
+        host.appendChild(usage);
 
         return true;
     }
