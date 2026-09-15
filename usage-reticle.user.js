@@ -36,7 +36,7 @@
     var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var DAY_INDEX = {sun:0, mon:1, tue:2, wed:3, thu:4, fri:5, sat:6};
     var SESSION_ROWS = {'current session': true};
-    var WEEKLY_ROWS = {'all models': true, 'sonnet only': true, 'claude design': true};
+    var WEEKLY_ROWS = {'all models': true, 'sonnet only': true, 'claude design': true, 'this week': true};
     var ALLOWED_SECTIONS = {'plan usage limits': true, 'weekly limits': true};
     // @sync-region selectors
     // Claude.ai's usage-page redesign changed the track from
@@ -1542,6 +1542,15 @@
     function sectionAllowsBar(bar, label) {
         var section = findContainingSection(bar);
         var title = section ? getSectionTitle(section) : '';
+        // The 2026-09 usage-page redesign moved to a single-page layout: Current
+        // session and This week now share one unheaded <section> (no h1-h4)
+        // instead of separate "Plan Usage Limits" / "Weekly Limits" sections. An
+        // unrecognized/missing heading is no longer a signal to reject the bar --
+        // findTitle() already required the row label to match SESSION_ROWS/
+        // WEEKLY_ROWS and findResetBlock() already required a nearby "Resets..."
+        // text, so a false positive here is not a real risk. Older layouts that
+        // do use the named sections are still gated as before.
+        if (!title) return true;
         if (!ALLOWED_SECTIONS[title]) return false;
         if (SESSION_ROWS[label]) return title === 'plan usage limits';
         if (WEEKLY_ROWS[label]) return title === 'weekly limits';
