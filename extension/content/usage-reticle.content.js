@@ -2,8 +2,8 @@
     'use strict';
 
     var ROOT_KEY = '__claudeUsageReticle';
-    var SCRIPT_VERSION = '3.14.0';
-    var BUILD_ID = '3.14.0-20260915-claude-usage-fullpage-redesign';
+    var SCRIPT_VERSION = '3.15.0';
+    var BUILD_ID = '3.15.0-20260915-zai-warning-color-fill-and-mcp-quota';
     var STYLE_ATTR = 'data-usage-reticle-style';
     var ITEM_ATTR = 'data-usage-reticle-item';
     var CONTROL_ATTR = 'data-usage-reticle-control';

@@ -145,7 +145,11 @@ When the change is in shared code that affects both sides, do both releases in t
 
 ## Version History
 
-### Userscript v3.14 / Extension v3.14.0 (Current)
+### Userscript v3.15 / Extension v3.15.0 (Current)
+- **Z.ai: fixed Weekly Quota losing its reticle once usage crossed Z.ai's own warning threshold.** Z.ai switches a row's fill from a blue `bg-gradient-*` class to a plain inline `background-color` (observed: orange, `rgb(255,142,66)`) once that row's usage gets high enough — exactly the row you'd most want a reticle on. The fill-bar selector required the `bg-gradient` class; broadened it to match the `h-full rounded-sm` prefix both fill variants share.
+- **Z.ai: the "Monthly" quota row was renamed "MCP Quota".** Its title no longer matched the pattern used to classify it as a ~30-day window, so it silently fell back to the weekly (168h) bucket. Added `MCP Quota` alongside `Monthly` to the same 720h bucket (same slot, same reset cadence).
+
+### Userscript v3.14 / Extension v3.14.0
 - **Claude: usage moved from a settings sub-panel to its own full page** (`claude.ai/new#settings/usage`), breaking reticle placement entirely. Two fixes:
   - The weekly row's title changed from "All models" (and the other per-model labels) to **"This week"** — added to `WEEKLY_ROWS`.
   - The redesign dropped the `<section>` headings ("Plan Usage Limits" / "Weekly Limits") the script gated bars on; `sectionAllowsBar()` now treats an unheaded section as unrestricted (still correctly rejects the new "This week's usage by product" per-product breakdown bars, whose section does have a heading, just not a recognized one).
