@@ -145,7 +145,13 @@ When the change is in shared code that affects both sides, do both releases in t
 
 ## Version History
 
-### Userscript v3.12 / Extension v3.12.0 (Current)
+### Userscript v3.14 / Extension v3.14.0 (Current)
+- **Claude: usage moved from a settings sub-panel to its own full page** (`claude.ai/new#settings/usage`), breaking reticle placement entirely. Two fixes:
+  - The weekly row's title changed from "All models" (and the other per-model labels) to **"This week"** — added to `WEEKLY_ROWS`.
+  - The redesign dropped the `<section>` headings ("Plan Usage Limits" / "Weekly Limits") the script gated bars on; `sectionAllowsBar()` now treats an unheaded section as unrestricted (still correctly rejects the new "This week's usage by product" per-product breakdown bars, whose section does have a heading, just not a recognized one).
+  - Verified against the live, logged-in page via direct DOM inspection (`agent-browser`): both bars now resolve correctly; the four decoy per-product bars (Claude Code / Chats / Cowork / Other) are still excluded.
+
+### Userscript v3.12 / Extension v3.12.0
 - **Z.ai: documented the new direct usage URL** `https://z.ai/manage-apikey/coding-plan/personal/usage`. The previous workflow (visit `/manage-apikey/subscription` and click the Usage tab) is no longer required. The existing `z.ai/manage-apikey/*` `@match` and DOM detection (`subscription_usage-limit-card__M8soo`) already cover the new path, so no code change was needed — just a README update.
 - **MiniMax: explicit "Unlimited" handling for the Weekly limit row.** Yearly Max plans render the Weekly row as "∞ Unlimited" (no `style.width` fill, plus a "∞" character next to the label). The handler now detects this via `unlimited` regex in the info column and `∞` in the label column, records `unlimited: true` in the local-usage-cache snapshot, and skips the reticle as before. `unlimited: true` disambiguates the row from one where the fill width just failed to parse (both produce `percentUsed: null` otherwise). No other platform in the script has an "unlimited" value, so the check is MiniMax-specific.
 - **MiniMax: verified the new "Plan Usage Details" panel** (Usage Trend chart + Usage Heatmap + token counts) below the three usage rows does not affect row detection. The row selector `div.grid.grid-cols-[120px_minmax(0,1fr)_auto]` still matches only the three usage rows; the new visualizations use different grid classes.
