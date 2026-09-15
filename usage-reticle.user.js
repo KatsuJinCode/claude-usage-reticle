@@ -1346,7 +1346,11 @@
     }
 
     function clearBar(bar) {
-        removeReticles(bar);
+        // Mirror renderBar()'s host choice: Claude's meter redesign hosts our
+        // injected children on the meter's PARENT (see renderBar for why), so
+        // clearing must look there too or old reticles never get removed.
+        var host = (bar.getAttribute && bar.getAttribute('role') === 'meter' && bar.parentElement) ? bar.parentElement : bar;
+        removeReticles(host);
         bar.removeAttribute(SIGNATURE_ATTR);
     }
 
