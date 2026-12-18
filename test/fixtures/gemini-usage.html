@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Contract fixture: Google Gemini usage page.
+     The hourly card is located by data-test-id and rendered as a
+     .progress-track / .progress-indicator pair. Gemini renders no native
+     weekly bar, so the handler wraps the weekly card's children in a hidden
+     wrapper and deep-clones the hourly card next to it.
+     Expected: 2 reticles (currently + weekly). -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Gemini - Usage</title></head>
+<body>
+<main>
+  <div class="gxu-item" data-test-id="gxu-currently">
+    <div class="gxu-item-header">
+      <p>Current usage</p>
+      <p>42% used</p>
+    </div>
+    <div class="progress-track">
+      <div class="progress-indicator" style="width: 42%"></div>
+    </div>
+    <div class="current-usage">
+      <p class="reset-text">Resets at 3:00 PM</p>
+    </div>
+  </div>
+
+  <div class="gxu-item" data-test-id="gxu-weekly">
+    <div class="gxu-item-header">
+      <p>Weekly limit</p>
+      <p>27% used</p>
+    </div>
+    <p class="reset-text">Resets Sat 10:59 AM</p>
+  </div>
+</main>
+</body>
+</html>

@@ -992,12 +992,22 @@
     }
 
     function copySettings(settings) {
+        // Mirror popup.js copySettings(): every field is validated and falls back
+        // to the default. chrome.storage.local survives extension updates, so a
+        // settings object written by an older build (or a partial write) must not
+        // be able to throw here. An unguarded settings.activeDays.slice() threw
+        // on a partial object, and because loadExtensionState() catches, the
+        // failure was silent: state.enabled stayed true and the popup's Off
+        // switch did nothing on the page. The onChanged listener calls this with
+        // no try/catch at all, where the same object would surface as an uncaught
+        // error in the storage event handler.
+        settings = settings || DEFAULT_SETTINGS;
         return {
             activeWindowEnabled: !!settings.activeWindowEnabled,
-            activeDays: settings.activeDays.slice(),
+            activeDays: Array.isArray(settings.activeDays) && settings.activeDays.length ? settings.activeDays.slice() : DEFAULT_SETTINGS.activeDays.slice(),
             activeHoursEnabled: !!settings.activeHoursEnabled,
-            activeStart: settings.activeStart,
-            activeEnd: settings.activeEnd,
+            activeStart: /^\d{2}:\d{2}$/.test(settings.activeStart || '') ? settings.activeStart : DEFAULT_SETTINGS.activeStart,
+            activeEnd: /^\d{2}:\d{2}$/.test(settings.activeEnd || '') ? settings.activeEnd : DEFAULT_SETTINGS.activeEnd,
             geminiScrapingEnabled: settings.geminiScrapingEnabled === undefined ? DEFAULT_SETTINGS.geminiScrapingEnabled : !!settings.geminiScrapingEnabled,
             geminiRefreshInterval: typeof settings.geminiRefreshInterval === 'number' ? settings.geminiRefreshInterval : DEFAULT_SETTINGS.geminiRefreshInterval,
             minimaxScrapingEnabled: settings.minimaxScrapingEnabled === undefined ? DEFAULT_SETTINGS.minimaxScrapingEnabled : !!settings.minimaxScrapingEnabled,

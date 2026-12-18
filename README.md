@@ -231,6 +231,30 @@ When the change is in shared code that affects both sides, do both releases in t
 - [NemesisHubris](https://github.com/NemesisHubris)
 - [podfishapp](https://github.com/podfishapp)
 
+## Development
+
+```bash
+npm install          # once; installs jsdom, the only dev dependency
+npm test             # DOM contract, drift, packaging and entitlements tests
+npm run pack:stores  # validate both store packages and write dist/*.zip
+```
+
+- **Per-provider DOM contract tests.** `test/fixtures/` holds a saved DOM
+  snapshot for each supported provider. The tests run the real shipped content
+  script against each one and assert which bars receive a reticle, so a provider
+  redesign fails the suite instead of reaching users. Both Claude layouts are
+  covered, including the Issue #8 `role="meter"` redesign and the older
+  `role="progressbar"` shape.
+- **Drift tests.** The userscript, extension and bookmarklet must keep identical
+  bar selectors; `npm test` fails if they diverge or if the meter/progressbar
+  union is dropped from any of the three.
+- **Store packaging.** `npm run pack:stores` validates the manifest and packaged
+  files for the Chrome Web Store and Firefox AMO, then writes a deterministic zip
+  per store into `dist/` (gitignored). It never uploads anything.
+
+See `extension/README.md` for the packaging details and `docs/ENTITLEMENTS.md`
+for the (inert, unpackaged) Pro-tier seam.
+
 ## License
 
 MIT - Use it, share it, modify it.

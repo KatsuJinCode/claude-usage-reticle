@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Contract fixture: MiniMax M3 console usage page.
+     Each row is a 3-column CSS grid; the label column carries the reset string
+     in a text-[11px] div and the track column carries a width-styled fill.
+     Expected: 2 reticles (5h limit + Video bonus). The Weekly limit row
+     renders as "∞ Unlimited" with no fill and must be skipped. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>MiniMax - Usage</title></head>
+<body>
+<main>
+  <div class="grid grid-cols-[120px_minmax(0,1fr)_auto]" data-row="minimax-5h">
+    <div class="label-col">
+      <span class="truncate">5h limit</span>
+      <div class="text-[11px]">Resets in 2 hr 30 min</div>
+    </div>
+    <div class="relative w-full h-2 rounded-full overflow-hidden bg-ui-muted">
+      <div style="width: 35%"></div>
+    </div>
+    <div class="info-col">35% used</div>
+  </div>
+
+  <div class="grid grid-cols-[120px_minmax(0,1fr)_auto]" data-row="minimax-weekly-unlimited">
+    <div class="label-col">
+      <span class="truncate">Weekly limit</span>
+      <span>∞</span>
+      <div class="text-[11px]">Resets in 5 d 0 hr</div>
+    </div>
+    <div class="relative w-full h-2 rounded-full overflow-hidden bg-ui-muted"></div>
+    <div class="info-col">∞ Unlimited</div>
+  </div>
+
+  <div class="grid grid-cols-[120px_minmax(0,1fr)_auto]" data-row="minimax-video-bonus">
+    <div class="label-col">
+      <span class="truncate">Video bonus</span>
+      <div class="text-[11px]">Resets in 14 hr 0 min</div>
+    </div>
+    <div class="relative w-full h-2 rounded-full overflow-hidden bg-ui-muted">
+      <div style="width: 33%"></div>
+    </div>
+    <div class="info-col">1 / 3</div>
+  </div>
+</main>
+</body>
+</html>

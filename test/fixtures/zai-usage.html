@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Contract fixture: Z.ai coding-plan usage page.
+     Row detection keys off the hashed card class and a fill whose class starts
+     with "h-full rounded-sm". The MCP Quota row reproduces the v3.15 warning
+     case: once a row crosses Z.ai's warning threshold its fill drops the
+     bg-gradient class entirely and switches to an inline background-color.
+     Expected: 2 reticles (Weekly Quota + MCP Quota). The 5 Hours Quota row
+     exposes no reset timestamp, so it is deliberately not reticled. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Z.ai - Usage</title></head>
+<body>
+<main>
+  <div class="subscription_usage-limit-card__M8soo">
+    <div class="quota-row" data-row="zai-weekly">
+      <div class="quota-head"><span>Weekly Quota</span><span>45% Used</span></div>
+      <div class="quota-track">
+        <div class="h-full rounded-sm bg-gradient-to-r" style="width: 45%"></div>
+      </div>
+      <div class="quota-foot">Reset Time: 2026-12-24 10:00</div>
+    </div>
+
+    <div class="quota-row" data-row="zai-mcp">
+      <div class="quota-head"><span>MCP Quota</span><span>80% Used</span></div>
+      <div class="quota-track">
+        <div class="h-full rounded-sm" style="width: 80%; background-color: rgb(255,142,66)"></div>
+      </div>
+      <div class="quota-foot">Reset Time: 2027-01-01 00:00</div>
+    </div>
+
+    <div class="quota-row" data-row="zai-5h">
+      <div class="quota-head"><span>5 Hours Quota</span><span>20% Used</span></div>
+      <div class="quota-track">
+        <div class="h-full rounded-sm bg-gradient-to-r" style="width: 20%"></div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

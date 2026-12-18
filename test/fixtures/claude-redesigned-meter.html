@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Contract fixture: Claude.ai usage page AFTER the 2026-09 redesign (Issue #8).
+     Bars are div[role="meter"], rows share one unheaded <section>, and the
+     "Resets ..." text may live in a <div> rather than a <span>.
+     Expected: 3 reticles (current session, weekly all-models, per-model
+     sub-bar); the monthly spend bar is skipped because "Resets Aug 1" carries
+     no hour and its row title is not a known window. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Settings - Usage</title></head>
+<body>
+<main>
+  <section>
+    <div class="row" data-row="current-session">
+      <div class="row-head">
+        <span class="row-title">Current session</span>
+        <span class="row-pct">52% used</span>
+      </div>
+      <div class="track">
+        <div role="meter" aria-label="Current session" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" style="width: 52%"></div>
+        </div>
+      </div>
+      <div class="row-foot"><div>Resets in 2 hr 15 min</div></div>
+    </div>
+
+    <div class="row" data-row="weekly-all-models">
+      <div class="row-head">
+        <span class="row-title">All models</span>
+        <span class="row-pct">31% used</span>
+      </div>
+      <div class="track">
+        <div role="meter" aria-label="All models" aria-valuenow="31" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" style="width: 31%"></div>
+        </div>
+      </div>
+      <div class="subrow" data-row="weekly-fable">
+        <div class="subrow-head">
+          <span class="subrow-title">Fable</span>
+          <span class="subrow-pct">12% used</span>
+        </div>
+        <div class="track">
+          <div role="meter" aria-label="Fable" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100">
+            <div class="fill" style="width: 12%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="row-foot"><span>Resets Sat 10:59 AM</span></div>
+    </div>
+
+    <div class="row" data-row="monthly-spend">
+      <div class="row-head">
+        <span class="row-title">Monthly spend limit</span>
+        <span class="row-pct">$0.00 spent</span>
+      </div>
+      <div class="track">
+        <div role="meter" aria-label="Monthly spend" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="row-foot"><span>Resets Aug 1</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

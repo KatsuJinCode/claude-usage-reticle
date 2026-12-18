@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Contract fixture: Codex (chatgpt.com) analytics page.
+     Rows are <article> cards; the fill carries a Tailwind bg-[#...] class and
+     the card reports "% remaining", so percentUsed is inverted.
+     Expected: 2 reticles (5 hour + weekly usage limit). -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Codex - Analytics</title></head>
+<body>
+<main>
+  <article data-row="codex-5h">
+    <h3>5 hour usage limit</h3>
+    <div class="track">
+      <div class="h-full bg-[#10a37f]" style="width: 38%"></div>
+    </div>
+    <div class="stat">62% remaining</div>
+    <div class="reset">Resets Dec 18, 2026 3:00 PM</div>
+  </article>
+
+  <article data-row="codex-weekly">
+    <h3>Weekly usage limit</h3>
+    <div class="track">
+      <div class="h-full bg-[#10a37f]" style="width: 71%"></div>
+    </div>
+    <div class="stat">29% remaining</div>
+    <div class="reset">Resets Dec 24, 2026 3:00 PM</div>
+  </article>
+
+  <article data-row="codex-unrelated">
+    <h3>GPT-5.3-Codex-Spark</h3>
+    <div class="track">
+      <div class="h-full bg-[#10a37f]" style="width: 50%"></div>
+    </div>
+    <div class="stat">50% remaining</div>
+  </article>
+</main>
+</body>
+</html>

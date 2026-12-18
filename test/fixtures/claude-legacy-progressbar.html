@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Contract fixture: Claude.ai usage page BEFORE the redesign.
+     Bars are div[role="progressbar"][aria-label="Usage"], and rows sit under
+     named sections that sectionAllowsBar() gates on.
+     Expected: 2 reticles (current session + all models). The
+     "This week's usage by product" breakdown bars sit under an unrecognized
+     heading and must be rejected. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Settings - Usage</title></head>
+<body>
+<main>
+  <section>
+    <h2>Plan usage limits</h2>
+    <div class="row" data-row="current-session">
+      <div class="row-head">
+        <span class="row-title">Current session</span>
+        <span class="row-pct">40% used</span>
+      </div>
+      <div class="track">
+        <div role="progressbar" aria-label="Usage" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" style="width: 40%"></div>
+        </div>
+      </div>
+      <div class="row-foot"><span>Resets in 3 hr 5 min</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Weekly limits</h2>
+    <div class="row" data-row="weekly-all-models">
+      <div class="row-head">
+        <span class="row-title">All models</span>
+        <span class="row-pct">64% used</span>
+      </div>
+      <div class="track">
+        <div role="progressbar" aria-label="Usage" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" style="width: 64%"></div>
+        </div>
+      </div>
+      <div class="row-foot"><span>Resets Sun 9:00 AM</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>This week's usage by product</h2>
+    <div class="row" data-row="product-breakdown">
+      <div class="row-head">
+        <span class="row-title">Claude Design</span>
+        <span class="row-pct">10% used</span>
+      </div>
+      <div class="track">
+        <div role="progressbar" aria-label="Usage" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" style="width: 10%"></div>
+        </div>
+      </div>
+      <div class="row-foot"><span>Resets Sun 9:00 AM</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
